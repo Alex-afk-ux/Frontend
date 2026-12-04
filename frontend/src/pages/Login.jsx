@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useOutletContext } from 'react-router-dom'
 
 export default function Login() {
   const [email, setEmail] = useState('')
@@ -7,6 +7,7 @@ export default function Login() {
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
+  const { login } = useOutletContext()
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -22,6 +23,7 @@ export default function Login() {
       if (!res.ok) throw new Error(json.error?.message || json.message || 'Credenciales incorrectas')
       localStorage.setItem('accessToken', json.data.accessToken)
       localStorage.setItem('refreshToken', json.data.refreshToken)
+      login(json.data.user)
       navigate('/')
     } catch (err) {
       setError(err.message)

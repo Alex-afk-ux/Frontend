@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import ProductCard from './ProductCard.jsx'
 
-export default function ProductList() {
+export default function ProductList({ onAdd }) {
   const [products, setProducts] = useState([])
   const [status, setStatus] = useState('loading') // loading | ok | error
   const [filter, setFilter] = useState('all')
@@ -72,7 +72,7 @@ export default function ProductList() {
 
       {status === 'ok' && visible.length > 0 && (
         <div className="product-grid">
-          {visible.map((p) => <ProductCard key={p._id} product={p} />)}
+          {visible.map((p) => <div className="cart-product" key={p._id}><ProductCard product={p} /><button type="button" className="btn btn-primary" disabled={p.stock <= 0} onClick={() => onAdd(p)}>Añadir al carrito</button></div>)}
         </div>
       )}
     </section>

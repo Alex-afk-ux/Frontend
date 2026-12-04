@@ -524,3 +524,12 @@ html { scroll-behavior: smooth; }
   .detail { grid-template-columns: 1fr; }
   .detail-info { padding: 1.5rem; }
 }
+
+/* Carrito de compra: estado local de Home */
+.cart-wrap { position: relative; display: flex; justify-content: flex-end; margin: 1rem 0; z-index: 10; }
+.cart-panel { position: absolute; top: calc(100% + .5rem); right: 0; width: min(390px, 100%); background: #101d32; border: 1px solid var(--panel-border); border-radius: 18px; padding: 1.25rem; box-shadow: 0 15px 40px #0008; }
+.cart-panel h2 { font-size: 1.3rem; }
+.cart-item { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .8rem 0; border-bottom: 1px solid var(--panel-border); }
+.cart-total { margin-top: 1rem; color: white; font-weight: 800; text-align: right; }
+.cart-product { display: flex; flex-direction: column; gap: .6rem; }
+.cart-product .product-link { flex: 1; }

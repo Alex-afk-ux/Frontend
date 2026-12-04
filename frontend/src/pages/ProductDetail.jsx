@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useOutletContext } from 'react-router-dom'
 import ProductCard from '../components/ProductCard.jsx'
 import Splash from '../components/Splash.jsx'
 import { SWATCH, euro, imageOf, stockInfo, styleOf } from '../lib/products.js'
@@ -11,6 +11,7 @@ export default function ProductDetail() {
 }
 
 function ProductDetailView({ id }) {
+  const { add, cart } = useOutletContext()
   const [product, setProduct] = useState(null)
   const [related, setRelated] = useState([])
   const [status, setStatus] = useState('loading') // loading | ok | notfound | error
@@ -104,9 +105,9 @@ function ProductDetailView({ id }) {
 
           <div className="detail-buy">
             <span className="detail-price">{euro.format(product.price)}</span>
-            <button type="button" className="btn btn-primary px-4" disabled>Añadir al carrito</button>
+            <button type="button" className="btn btn-primary px-4" disabled={product.stock <= (cart.find(item => item._id === product._id)?.quantity || 0)} onClick={() => add(product)}>Añadir al carrito</button>
           </div>
-          <p className="detail-note">El carrito estará disponible próximamente.</p>
+          <p className="detail-note">En el carrito: {cart.find(item => item._id === product._id)?.quantity || 0}</p>
         </section>
       </div>
 

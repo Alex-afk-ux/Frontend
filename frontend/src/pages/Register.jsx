@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useOutletContext } from 'react-router-dom'
 
 export default function Register() {
   const [name, setName] = useState('')
@@ -8,6 +8,7 @@ export default function Register() {
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
+  const { login } = useOutletContext()
 
   async function handleSubmit(e) {
     e.preventDefault()
@@ -28,6 +29,7 @@ export default function Register() {
       }
       localStorage.setItem('accessToken', json.data.accessToken)
       localStorage.setItem('refreshToken', json.data.refreshToken)
+      login(json.data.user)
       navigate('/')
     } catch (err) {
       setError(err.message)
