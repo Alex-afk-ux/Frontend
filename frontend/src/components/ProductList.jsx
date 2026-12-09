@@ -5,6 +5,8 @@ export default function ProductList({ onAdd }) {
   const [products, setProducts] = useState([])
   const [status, setStatus] = useState('loading') // loading | ok | error
   const [filter, setFilter] = useState('all')
+  const [search, setSearch] = useState('')
+  const [sort, setSort] = useState('default')
 
   useEffect(() => {
     const controller = new AbortController()
@@ -28,7 +30,9 @@ export default function ProductList({ onAdd }) {
     () => [...new Set(products.map((p) => p.category?.name).filter(Boolean))],
     [products]
   )
-  const visible = filter === 'all' ? products : products.filter((p) => p.category?.name === filter)
+  const visible = products.filter(p => (filter === 'all' || p.category?.name === filter) && `${p.name} ${p.description || ''}`.toLowerCase().includes(search.toLowerCase().trim()))
+  if (sort === 'asc') visible.sort((a,b) => a.price - b.price)
+  if (sort === 'desc') visible.sort((a,b) => b.price - a.price)
 
   return (
     <section id="catalogo" className="catalog">
@@ -37,6 +41,7 @@ export default function ProductList({ onAdd }) {
         <p>Todo lo que tu pez necesita para los días de lluvia (y de sol).</p>
       </div>
 
+      {status === 'ok' && <div className="catalog-tools"><input className="form-control" aria-label="Buscar productos" placeholder="Buscar productos…" value={search} onChange={e => setSearch(e.target.value)} /><select className="form-select" aria-label="Ordenar productos" value={sort} onChange={e => setSort(e.target.value)}><option value="default">Orden recomendado</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select><span>{visible.length} productos</span></div>}
       {status === 'ok' && categories.length > 1 && (
         <div className="chips" role="group" aria-label="Filtrar por categoría">
           {['all', ...categories].map((name) => (
@@ -67,7 +72,7 @@ export default function ProductList({ onAdd }) {
       )}
 
       {status === 'ok' && visible.length === 0 && (
-        <p className="catalog-empty">Todavía no hay productos. Ejecuta <code>npm run seed</code> en el backend.</p>
+        <p className="catalog-empty">No se han encontrado productos. Prueba otra búsqueda o categoría.</p>
       )}
 
       {status === 'ok' && visible.length > 0 && (

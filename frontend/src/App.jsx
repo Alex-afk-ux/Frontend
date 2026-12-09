@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { euro } from './lib/products.js'
-import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 
 export default function App() {
   const [cart, setCart] = useState(() => { try { return JSON.parse(localStorage.getItem('cart') || '[]') } catch { return [] } })
@@ -18,7 +18,6 @@ export default function App() {
   useEffect(() => { localStorage.setItem('cart', JSON.stringify(cart)) }, [cart])
   const [user, setUser] = useState(() => localStorage.getItem('accessToken') ? localStorage.getItem('userName') : null)
   const navigate = useNavigate()
-  const location = useLocation()
   function login(user) {
     localStorage.setItem('userName', user.name)
     setUser(user.name)
@@ -52,15 +51,16 @@ export default function App() {
     <>
       <nav className="navbar navbar-expand navbar-dark bg-dark px-3">
         <NavLink className="navbar-brand" to="/">Xubasquers</NavLink>
-        <div className="navbar-nav ms-auto">
+        <div className="navbar-nav ms-auto align-items-center">
           <NavLink className="nav-link" to="/">Inicio</NavLink>
           {user ? <><span className="nav-link">Hola, {user}</span><button className="btn btn-outline-light" onClick={logout}>Cerrar sesión</button></> : <><NavLink className="nav-link" to="/login">Login</NavLink><NavLink className="nav-link" to="/register">Registro</NavLink></>}
         </div>
+        {cartPanel}
       </nav>
       <main className="container py-5">
-        {location.pathname.startsWith('/producto/') && cartPanel}
         <Outlet context={{ user, login, add, cart, cartPanel }} />
       </main>
+      <footer className="store-footer"><div><strong>Xubasquers</strong><p>Un mundo de accesorios para tus peces.</p></div><div><NavLink to="/">Catálogo</NavLink> · <NavLink to="/login">Mi cuenta</NavLink><p>© {new Date().getFullYear()} Xubasquers</p></div></footer>
     </>
   )
 }

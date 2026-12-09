@@ -533,3 +533,58 @@ html { scroll-behavior: smooth; }
 .cart-total { margin-top: 1rem; color: white; font-weight: 800; text-align: right; }
 .cart-product { display: flex; flex-direction: column; gap: .6rem; }
 .cart-product .product-link { flex: 1; }
+
+/* Identidad comercial Xubasquers */
+:root { --bg:#f5f8f8; --panel:#fff; --panel-border:#dce7e7; --text:#29434a; --text-h:#12363e; --muted:#60767b; --accent:#087c80; --accent-2:#075b65; --accent-3:#087c80; color-scheme:light; }
+body { background:var(--bg); }
+body::before, body::after { display:none; }
+.navbar { background:#fff !important; padding:1rem clamp(1rem,4vw,4rem) !important; box-shadow:0 3px 20px #12363e0b; gap:1rem; flex-wrap:wrap; }
+.navbar-brand { background:none; color:#075b65 !important; font-size:1.55rem; letter-spacing:-.06em; }
+.navbar .nav-link { color:var(--text) !important; }
+.navbar .nav-link:hover,.navbar .nav-link.active { background:#e7f4f2; color:#075b65 !important; box-shadow:none; }
+main { display:block; padding:2rem 1rem 4rem !important; }
+.hero { display:grid; grid-template-columns:1.15fr .85fr; align-items:center; text-align:left; background:linear-gradient(115deg,#073b49,#087c80); border-radius:28px; padding:clamp(2rem,5vw,4.5rem); overflow:hidden; min-height:390px; gap:2rem; }
+.hero h1 { color:white; background:none; font-size:clamp(2.5rem,5vw,4.6rem); max-width:650px; margin:.8rem 0 1.2rem; }
+.hero p { color:#e0f5f3; margin:0 0 1.8rem; max-width:490px; font-size:1.15rem; }
+.eyebrow { color:#b6efdf; font-size:.75rem; font-weight:800; letter-spacing:.16em; }
+.hero-actions { justify-content:flex-start; display:flex; flex-wrap:wrap; gap:.7rem; }
+.hero .btn-primary { background:#fff !important; color:#075b65 !important; }
+.hero .btn-outline-light { color:white; border-color:#a6d7d6; }
+.hero-visual { display:grid; place-items:center; background:radial-gradient(circle,#9ce1d655,transparent 70%); }
+.hero-visual img { width:min(100%,340px); max-height:330px; object-fit:contain; filter:drop-shadow(0 18px 22px #002b4055); }
+.store-benefits { display:flex; flex-wrap:wrap; justify-content:space-around; gap:1rem; padding:1.4rem; border-bottom:1px solid var(--panel-border); font-weight:600; color:#075b65; }
+.catalog-head { text-align:left; }
+.catalog-tools { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; margin-bottom:1.25rem; }
+.catalog-tools input { flex:1; min-width:200px; }
+.catalog-tools select { width:auto; max-width:100%; }
+.chips { justify-content:flex-start; }
+.chip.active,.chip:hover { background:#087c80; color:#fff; box-shadow:none; }
+.product-grid { gap:1.4rem; grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr)); }
+.cart-product { background:white; border:1px solid var(--panel-border); border-radius:18px; overflow:hidden; gap:0; box-shadow:0 5px 20px #12363e08; }
+.cart-product .product-card { border:0; border-radius:0; }
+.cart-product > button { margin:0 1.2rem 1.2rem; }
+.product-card { border-radius:18px; backdrop-filter:none; }
+.product-card:hover { transform:none; box-shadow:none; border-color:#9fcac6; }
+.product-art,.detail-art { background:linear-gradient(145deg,#eef5f4,#f9fbfa); }
+.product-art { height:245px; padding:1.5rem; }
+.product-art img,.detail-art img { filter:drop-shadow(0 8px 10px #12363e22); }
+.product-category { color:#087c80; text-transform:uppercase; letter-spacing:.06em; }
+.tag { background:#f0f5f4; }
+.stock-ok { color:#16734c; }.stock-low { color:#9a5a00; }.stock-out { color:#b42318; }
+.btn-primary { background:#087c80 !important; border-radius:10px; }
+.btn-primary:hover { background:#075b65 !important; box-shadow:0 6px 16px #075b6525; }
+.btn-outline-light { color:#075b65; border-color:#9fcac6; }
+.btn-outline-light:hover { color:#075b65; background:#e7f4f2; }
+.cart-wrap { margin:0; z-index:30; }
+.cart-panel { background:white; width:min(390px,calc(100vw - 2rem)); box-shadow:0 15px 40px #12363e25; }
+.cart-total { color:var(--text-h); }
+.auth-card { box-shadow:0 15px 45px #12363e12; border:1px solid var(--panel-border); margin:2rem 0; }
+.auth-card h2 { background:none; color:var(--text-h); }
+.auth-card a:hover,.detail-back:hover { color:#075b65; }
+.form-label { color:var(--text); }
+.form-control { background:white !important; color:var(--text-h) !important; }
+.form-control:focus { background:white !important; }
+.alert-danger { color:#a51e26; }
+.store-footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1.5rem; background:#073b49; color:#d5eeec; padding:2.5rem clamp(1rem,6vw,6rem); }
+.store-footer strong { color:white; font-size:1.5rem; }.store-footer a { color:white; }.store-footer p { margin:.5rem 0 0; }
+@media(max-width:700px){ .hero { grid-template-columns:1fr; gap:1rem; } .hero-visual img { max-height:200px; } .navbar { gap:.4rem; } .navbar .nav-link { padding:.4rem .55rem !important; } .navbar-nav { flex-wrap:wrap; } .cart-wrap { margin-left:auto; } .catalog-tools select { flex:1; } }
