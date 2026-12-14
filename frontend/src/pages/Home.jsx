@@ -3,7 +3,7 @@ import ProductList from '../components/ProductList.jsx'
 import hero from '../assets/hero.png'
 
 export default function Home() {
-  const { user, add } = useOutletContext()
+  const { user, add, busy } = useOutletContext()
   return (
     <div className="container store-home">
       <section className="hero">
@@ -19,7 +19,7 @@ export default function Home() {
         <div className="hero-visual"><img src={hero} alt="Colección Xubasquers" /></div>
       </section>
       <div className="store-benefits"><span>✦ Accesorios originales</span><span>◈ Variedad de estilos</span><span>✓ Consulta de stock</span></div>
-      <ProductList onAdd={add} />
+      <ProductList onAdd={add} busy={busy} />
     </div>
   )
 }

@@ -453,3 +453,10 @@ Repositorio: https://github.com/Alex-afk-ux/Frontend
 - Gestión de la sesión: que la barra de navegación muestre el usuario, **logout** y renovación automática del token (`/api/auth/refresh`).
 - Carrito de la compra (el botón «Añadir al carrito» ya está en la página de producto, pero desactivado).
 - Búsqueda y ordenación del catálogo.
+## Sesión 12 (17): carrito conectado al backend
+
+- El carrito se carga desde `GET /api/cart` y se actualiza con `PUT /api/cart/:id` (cantidad absoluta).
+- El contador suma unidades; el panel permite aumentar, disminuir y quitar productos y muestra el total.
+- Se muestran mensajes de éxito y error, y avisos de últimas unidades cuando el stock es de 1 a 3. Los agotados no se pueden añadir.
+- MongoDB conserva el carrito; localStorage solo conserva el identificador de invitado y los datos de sesión. El carrito de usuario y el de invitado son independientes.
+- Para probar: iniciar MongoDB, backend y frontend según las instrucciones anteriores. Añadir un producto, abrir/cerrar el carrito, recargar, superar su stock y quitarlo. No se descuenta stock al añadir: no hay proceso de pago en esta sesión.

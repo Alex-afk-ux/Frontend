@@ -42,6 +42,6 @@ export const styleOf = (product) => CATEGORY_STYLE[product.category?.name?.toLow
 
 export function stockInfo(stock) {
   if (stock <= 0) return { text: 'Agotado', className: 'stock-out' }
-  if (stock <= 10) return { text: `Últimas ${stock} unidades`, className: 'stock-low' }
+  if (stock <= 3) return { text: `Últimas ${stock} unidades`, className: 'stock-low' }
   return { text: 'En stock', className: 'stock-ok' }
 }
